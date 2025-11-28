@@ -1,0 +1,10 @@
+.demo-list { max-width: 960px; margin: 24px auto; display: grid; gap: 16px; }
+.demo-item { border: 1px solid #eee; border-radius: 8px; padding: 12px; }
+.demo-header { margin-bottom: 8px; }
+.demo-name { font-weight: 600; }
+.demo-tags { color: #2d6cdf; margin-top: 2px; }
+.demo-desc { color: #555; margin-top: 4px; }
+.demo-body { display: grid; grid-template-columns: 1fr 320px; gap: 16px; align-items: start; }
+.demo-preview { padding: 8px; background: #fafafa; border-radius: 6px; }
+.demo-controls { padding: 8px; background: #fff; border: 1px dashed #ddd; border-radius: 6px; }
+.control { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 8px; margin-bottom: 10px; }

@@ -1,0 +1,3 @@
+<button *ngIf="hasPrevious" class="button button--{{pslType}}" [ngClass]="pslButtonClasses" (click)="goBack()">
+  <i class="fa-solid fa-arrow-left-long"></i>{{ pslButtonText ? pslButtonText : " Back" }}
+</button>

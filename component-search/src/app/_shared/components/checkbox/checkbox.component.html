@@ -1,0 +1,16 @@
+<div class="psl-checkbox" [ngClass]="{'readonly': pslReadOnly, 'small': pslSmall, 'white-background': pslWhiteBackground }">
+  <div class="d-flex align-items-center">
+    
+    <span class="input-box" (click)="click()" [pslTooltip]="pslDisabled ? pslDisabledTooltip : pslTooltipText">
+      <i [ngClass]="iconClass"></i>
+    </span>
+
+    <span class="input-label px-2" *ngIf="pslText" (click)="click()">
+      <i *ngIf="pslIcon" [class]="pslIcon"></i> {{pslText}} <ng-content select=".badge"></ng-content>
+    </span>
+
+    <span *ngIf="hasContent" class="input-content" (click)="click()">
+      <ng-content></ng-content>
+    </span>
+  </div>
+</div>

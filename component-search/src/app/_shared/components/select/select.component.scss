@@ -1,0 +1,181 @@
+@use 'colours' as *;
+@use 'borders' as *;
+@use 'breakpoints' as *;
+
+.dropdown-collection {
+    position: relative;
+    &:not(.fit-content-width){
+        width: 250px;
+    }
+
+    &:has(.dropdown-button) {
+        &:not(.no-label-border) {
+            font-size: 13px;
+        }
+    }
+
+    .dropdown-button {
+        font-weight: normal;
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        background-color: var(--theme-color-primary-background);
+        color: var(--theme-color-primary-text);
+        padding: 6px 16px;
+        width: 100%;
+        cursor: pointer;
+        align-items: center;
+        border: none;
+        word-break: break-word;
+        
+        &:disabled {
+            color: var(--theme-color-text-disabled) !important;
+            cursor: not-allowed;
+        } 
+
+        &:not(.no-label-border) {
+            background-color: var(--theme-color-primary-background);
+            border: $border-style;
+            border-radius: $border-radius;
+        }
+    }
+
+    .dropdown {
+        background: var(--theme-color-primary-background);
+        color: var(--theme-color-primary-text);
+        border: $border-style;
+        border-radius: $border-radius;
+        width: fit-content; 
+        min-width: 100%;
+        border-radius: 0px 0px $border-radius $border-radius;
+    
+        .mobile-drag-handle {
+            display: none;
+        }
+    }
+
+    &:not(.list-box){
+        .dropdown {
+            padding-bottom: 8px;
+            padding-top: 8px;
+            box-shadow: 0px 0px 15px -1px var(--theme-color-box-shadow);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            z-index: 10;
+            right: 0;
+            transform: translateY(100%);
+            white-space: nowrap;
+        }
+    }
+
+    &.list-box{
+        .dropdown{
+            max-height: 270px;
+            overflow: auto;
+            max-width: 100%;
+        }
+    }
+    
+    .dropdown-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        font-size: inherit;
+    }
+
+    @include for-small-only{
+
+        .overlay {
+            &.list-box{
+            .dropdown{
+                transform: translateY(0%);
+                }
+            }
+        
+            &:not(.list-box){
+                .dropdown {
+                    transform: translateY(0%);
+                }
+            }
+
+            .dropdown{
+                padding-bottom: 16px;
+                padding-top:20px;
+                position: absolute;
+                top:unset !important;
+                right: 0 !important;
+                bottom: 0 !important;
+                left: 0 !important;
+                z-index: 10; 
+                transform: translateY(0%);
+                white-space: nowrap;
+                height: fit-content;
+                max-height: 70vh;
+                overflow-y: scroll;
+                width: 100%;
+                max-width: unset; 
+                border-radius: $border-radius $border-radius 0px 0px;
+                box-shadow: none;
+                font-size: 16px;
+    
+                .mobile-drag-handle {
+                    display: block;
+                    height: 5px;
+                    width: 40px;
+                    background-color: var(--theme-color-placeholder);
+                    border-radius: 20px;
+                    margin: auto;
+                    margin-bottom: 30px;
+                }
+            }  
+        }    
+    }
+}
+
+:host(.mobile-top-border) {
+    @include up-to-large{
+        .dropdown-button {
+            padding: 20px 10px 6px;
+            border-top: 1px solid $psl-grey-mid-light !important;
+            border-radius: 0;
+            justify-content: flex-start;
+        }
+    }
+}
+
+:host::ng-deep {
+    .hidden,
+    [hidden] {
+        display: none !important;
+    }
+
+    .list-box {
+        .dropdown {
+            psl-select-option{
+                display: block;
+                border-top: $border-style;
+            }
+        }
+    }
+}
+
+.max-height-scroll {
+    max-height: 200px;
+    overflow-y: scroll;
+}
+
+.padding-override {
+    padding: 8px 16px !important;
+}
+
+
+.disabled {
+    opacity: 0.5;
+    cursor: not-allowed !important;
+  }
+
+  .dropdown-label {
+    text-wrap: nowrap;
+    overflow: hidden;
+  }

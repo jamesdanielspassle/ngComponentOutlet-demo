@@ -1,0 +1,15 @@
+<div class="avatar avatar--resize" [ngClass]="{'text--bold': pslBold}">
+    <span>
+      <img class="avatar avatar--{{pslSize}}" [style.border-color]="pslBorderColor" alt="{{pslPersonName}} profile image" [src]="pslUrl" [ngClass]="{'avatar--with-user-name': pslShouldDisplayName}">
+      <span class="avatar--icon">
+        <ng-content></ng-content>
+      </span>
+    </span>
+
+  <div class="text-ellipsis-wrapper" *ngIf="pslShouldDisplayName">
+    <span *ngIf="!pslShouldLinkToProfile || !pslProfileUrl; else profileLink" class="text-ellipsis">{{pslPersonName}}</span>
+    <ng-template #profileLink>
+      <a *ngIf="pslProfileUrl" [href]="pslProfileUrl" class="ml-2 text-ellipsis">{{pslPersonName}}</a>
+    </ng-template>
+  </div>
+</div>

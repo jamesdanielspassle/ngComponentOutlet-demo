@@ -1,0 +1,33 @@
+<div class="demo-list">
+  <div class="demo-item" *ngFor="let item of pslComponents">
+    <div class="demo-header">
+      <div class="demo-name">{{ item.name }}</div>
+      <div class="demo-tags" *ngIf="item.tags?.length">#{{ item.tags!.join(' #') }}</div>
+      <div class="demo-desc" *ngIf="item.description">{{ item.description }}</div>
+    </div>
+    <div class="demo-body">
+      <div class="demo-preview">
+        <ng-container *ngIf="item.component as cmp">
+          <ng-container *ngComponentOutlet="cmp; inputs: item.inputs"></ng-container>
+        </ng-container>
+      </div>
+      <div class="demo-controls" *ngIf="item.inputSpecs?.length">
+        <form [formGroup]="forms[item.name]">
+          <div class="control" *ngFor="let spec of item.inputSpecs">
+            <label [attr.title]="spec.tooltip || ''">{{ spec.name }}</label>
+            <ng-container [ngSwitch]="spec.type">
+              <input *ngSwitchCase="'string'" type="text" [formControlName]="spec.name" />
+              <input *ngSwitchCase="'number'" type="number" [formControlName]="spec.name" />
+              <input *ngSwitchCase="'boolean'" type="checkbox" [formControlName]="spec.name" />
+              <select *ngSwitchCase="'select'" [formControlName]="spec.name">
+                <option *ngFor="let opt of spec.options || []" [ngValue]="opt.value">{{ opt.label }}</option>
+              </select>
+              <textarea *ngSwitchCase="'object'" rows="4" [formControlName]="spec.name"></textarea>
+              <input *ngSwitchDefault type="text" [formControlName]="spec.name" />
+            </ng-container>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

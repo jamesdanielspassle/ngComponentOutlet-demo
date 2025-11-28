@@ -1,0 +1,10 @@
+
+<li class="px-3" pslStopPropagation>
+    <psl-checkbox 
+        class="d-block"
+        [pslText]="pslOption.text" 
+        [pslSelected]="pslOption.selected" 
+        [pslReadOnly]="pslOption.readonly"
+        (pslClick)="updateSelection()"
+    ></psl-checkbox>
+</li>

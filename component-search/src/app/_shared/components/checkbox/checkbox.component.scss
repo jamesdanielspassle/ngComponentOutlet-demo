@@ -1,0 +1,61 @@
+@use 'colours' as *;
+
+.psl-checkbox {
+  display: inline-block;
+  cursor: pointer;
+
+  &.readonly {
+    cursor: not-allowed;
+
+    .input-box {
+      // Add padding so the tick/cross align with the filled box icon
+      padding: 0 2px;
+      color: $psl-grey-dark;
+
+      & > i.fa-check {
+        // Shrink the size of the tick, and align it with the text
+        font-size: 16px;
+        position: relative;
+        bottom: 3px;
+      }
+    }
+  }
+
+  & > * {
+    vertical-align: middle;
+  }
+
+  .input-box {
+    font-size: 23px;
+
+    i {
+      color: $psl-grey;
+    }
+  }
+
+  &.small {
+    font-size: small;
+    
+    .input-box {
+      font-size: 16px;   
+    }
+  }
+
+  .input-label,
+  .input-content {
+    padding: 0 10px;
+    display: inline-block;
+  }
+  
+  .input-content {
+    vertical-align: inherit;
+  }
+
+  &.white-background{
+    .fak.fa-checkbox-out-empty:before, .fa-kit.fa-checkbox-out-empty:before,
+    .fak.fa-checkbox-in:before, .fa-kit.fa-checkbox-in:before{      
+      background-color: white;
+      border-radius: 5px; // This specific to the icon. Shouldn't use $border-radius.
+    }
+  }
+}

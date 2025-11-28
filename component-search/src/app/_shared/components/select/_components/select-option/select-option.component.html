@@ -1,0 +1,11 @@
+<li pslStopPropagation
+    [ngClass]="{'selected' : parent.pslFormCtrl?.value === pslValue, 'is-title' : isTitle}"
+    (click)="select()" 
+    [class.has-custom-icon]="pslIcon"
+    class="d-flex align-items-baseline">
+    <i *ngIf="pslIcon" class="mr-2 {{pslIcon}}"></i>
+    <span class="text--overflow-break">{{ parent.pslSentenceCase ? (pslText | sentenceCase) : pslText  }}</span>
+</li>
+<ul #subOptionsList>
+    <ng-content select="psl-select-option"></ng-content>
+</ul>

@@ -1,0 +1,7 @@
+<div class="container">
+  <h1>Component Library Demo</h1>
+  <p>Use the search below to filter components.</p>
+  <shared-search [pslAllComponents]="components" (pslFilteredComponents)="onFiltered($event)"></shared-search>
+  <shared-demo-list [pslComponents]="filteredComponents"></shared-demo-list>
+  <router-outlet />
+</div>

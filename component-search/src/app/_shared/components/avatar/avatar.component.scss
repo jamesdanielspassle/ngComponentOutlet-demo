@@ -1,0 +1,44 @@
+.avatar {
+  img {
+      border-radius:50%;
+      border: 3px solid white;
+  }
+
+  a {
+      font-weight: bold;
+  }
+
+  &--icon {
+      position: absolute;
+      bottom: 6px;
+      right: 0;
+      display: flex;
+  }
+
+  &--with-user-name {
+      margin-right: 10px;
+  }
+
+  /* Size variants (mapped from pslSize input: xs | md | lg) */
+  &--xs { width: 24px; height: 24px; }
+  &--md { width: 48px; height: 48px; }
+  &--lg { width: 72px; height: 72px; }
+
+  /* Ensure inner img inherits size when wrapper has size class */
+  &--xs img { width: 24px; height: 24px; }
+  &--md img { width: 48px; height: 48px; }
+  &--lg img { width: 72px; height: 72px; }
+}
+
+/* Support applying size class directly on the img element */
+img.avatar--xs { width: 24px; height: 24px; border-radius:50%; border:3px solid white; }
+img.avatar--md { width: 48px; height: 48px; border-radius:50%; border:3px solid white; }
+img.avatar--lg { width: 72px; height: 72px; border-radius:50%; border:3px solid white; }
+
+/* When resize wrapper present, ensure positioning context for icon overlay */
+.avatar.avatar--resize {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}

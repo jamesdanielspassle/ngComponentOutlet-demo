@@ -1,0 +1,58 @@
+<div class="mt-3 mb-3">
+    <label class="label">{{pslLabel}}</label>
+</div>
+<div class="d-flex">
+    <div class="avatar-container mx-3 d-flex align-items-center">
+        <ng-container *ngIf="!pslAvatarUrl">
+            <ng-content></ng-content>
+        </ng-container>
+        <img *ngIf="!!pslAvatarUrl" [src]="pslAvatarUrl" class="avatar avatar--{{pslAvatarSize}}"/>
+    </div>
+    <!-- Buttons and helper text -->
+    <div class="d-flex flex-column ml-4 justify-content-center">
+
+        <!-- Buttons -->
+        <div class="d-flex">
+
+            <div *ngIf="mediaTypeAllowedExtensions" class="file-upload">
+                <input #fileDropRef
+                class="hidden"
+                id="fileDropRef"
+                (change)="onBrowseFileSelected($event.target.files)"
+                type="file"
+                [accept]="mediaTypeAllowedExtensions">
+                <button 
+                    type="button"
+                    class="button button--xs"
+                    (click)="selectFileToUpload()"
+                    [disabled]="pslReadOnly">
+                    <i class="fa-solid fa-image"></i>
+                    Change
+                </button>
+            </div>
+            
+            <button
+                *ngIf="pslAvatarUrl"
+                type="button button--xxs"
+                class="button button--secondary ml-2 button--xs"
+                (click)="removeImage()"
+                [disabled]="pslReadOnly">
+                <i class="fa-solid fa-trash-can"></i>
+                Delete
+            </button>
+        
+        </div>
+
+        <div class="helper-text mt-2">
+            <div class="text--info text--small">
+                {{mediaTypeAllowedExtensions | arrayToText: undefined : false | uppercase}}<span *ngIf="pslRecommendedSize">, recommended size: {{pslRecommendedSize}}x{{pslRecommendedSize}}px</span><span *ngIf="pslMediaTypeMaxSize">, max size: {{pslMediaTypeMaxSize}}MB</span>
+            </div>
+            <small class="text--error" *ngIf="avatarErrorMessage">{{avatarErrorMessage}}</small>
+        </div>
+
+    </div>
+
+    <div class="col-md-3 col-sm-10 offset-sm-1 offset-md-0">
+        <psl-progress-bar class="progress-bar" [pslProgress]="progress"></psl-progress-bar>
+    </div>
+</div>

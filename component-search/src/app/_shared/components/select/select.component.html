@@ -1,0 +1,38 @@
+
+<div class="dropdown-collection" [ngClass]="{ 'list-box': pslShowAsListBox, 'w-100': pslFullWidth, 'fit-content-width': pslFitContentWidth, 'no-label-border' : pslNoBorder }">
+  <div
+    *ngIf="!pslShowAsListBox"
+    class="dropdown-button"
+    [ngClass]="{'no-label-border' : pslNoBorder, 'disabled' : pslReadOnly, 'padding-override': pslPaddingOverride }"
+    (click)="pslReadOnly ? '' : toggleDropdown()">
+    <span class="dropdown-label mr-2" [class.text--spaced-starred]="!pslReadOnly && pslRequired"  
+    [ngStyle]="!!pslMaxLabelTextWidth ? {'max-width': pslMaxLabelTextWidth + 'px'} : {}">
+      <span *ngIf="selectedOption; else placeholder">
+        <i *ngIf="selectedOption.icon" [class]="selectedOption.icon"></i>
+        <span>{{pslSentenceCase ? (selectedOption.text | sentenceCase) : selectedOption.text }}</span>
+      </span>
+    </span>
+    <span>
+      <i [ngClass]="dropdownOpen ? 'fa-regular fa-angle-up' : 'fa-regular fa-angle-down'"></i>
+    </span>
+  </div>
+  <div *ngIf="dropdownOpen || pslShowAsListBox" [ngClass]="{'overlay': !pslDisableMobilePopUpMenu}" (click)="closeDropdown()">
+    <div class="dropdown" [ngClass]="{ 'max-height-scroll': pslMaxHeightScroll}">
+      <div class="mobile-drag-handle"></div>
+      <div class="px-3 mb-1" *ngIf="pslFilterable">
+        <psl-search-bar
+          pslStopPropagation
+          [pslPlaceholder]="pslFilterPlaceholder"
+          [pslFullWidth]="true"
+          (pslOnSearch)="filterOptions($event)"></psl-search-bar>
+      </div>
+      <ul class="dropdown-list">
+        <ng-content class="options" select="psl-select-option"></ng-content>
+        <ng-content select="psl-checkbox-select-option"></ng-content>
+      </ul>
+      <button *ngIf="pslPlaceholder" class="button button--xs my-2 ml-3" (click)="closeDropdown()">Done</button>
+    </div>
+  </div>
+</div>
+
+<ng-template #placeholder>{{pslPlaceholder}}</ng-template>

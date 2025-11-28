@@ -1,0 +1,23 @@
+<div class="search">
+  <input
+    type="text"
+    class="search-input"
+    placeholder="Search components..."
+    [ngModel]="query()"
+    (ngModelChange)="onQueryChange($event)"
+  />
+
+  <div class="search-meta">
+    <span>{{ filteredComponents().length }} / {{ pslAllComponents.length }} components</span>
+  </div>
+
+  <ul class="results">
+    <li *ngFor="let c of filteredComponents()">
+      <div class="result">
+        <div class="name">{{ c.name }}</div>
+        <div class="desc" *ngIf="c.description">{{ c.description }}</div>
+        <div class="tags" *ngIf="c.tags?.length">#{{ c.tags!.join(' #') }}</div>
+      </div>
+    </li>
+  </ul>
+</div>
